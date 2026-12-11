@@ -163,17 +163,15 @@ export function AvatarVideo({ isSpeaking }: AvatarVideoProps) {
 
   return (
     <div
-      className={`relative isolate w-full h-full rounded-full overflow-hidden bg-slate-100 transition-shadow duration-300 [transform:translateZ(0)] ${
-        isSpeaking
-          ? 'shadow-[0_0_20px_rgba(20,184,166,0.28)]'
-          : 'shadow-[0_0_14px_rgba(14,165,233,0.16)]'
+      className={`relative isolate mx-auto w-[min(90vw,100%)] sm:w-auto sm:h-[min(65vh,720px)] xl:h-[min(68vh,720px)] max-w-full aspect-[9/16] rounded-[24px] overflow-hidden border-2 bg-slate-100 shadow-[0_10px_40px_rgba(0,180,170,0.18)] transition-colors duration-200 [transform:translateZ(0)] ${
+        isSpeaking ? 'border-teal-300' : 'border-teal-200'
       }`}
     >
       {/* Static poster frame (first frame of idle_27eefa31.mp4) shown while loading and on video fallback */}
       <img
         src={POSTER_SRC}
         alt="Avni, Vanya Care Companion Avatar"
-        className="absolute -inset-[4%] w-[108%] h-[108%] max-w-none object-cover object-[50%_24%] select-none pointer-events-none [image-rendering:auto] [transform:translateZ(0)] [backface-visibility:hidden]"
+        className="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none [image-rendering:auto] [transform:translateZ(0)] [backface-visibility:hidden]"
       />
 
       {/* Idle video layer — always mounted, muted, plays smoothly underneath so crossfade never flashes */}
@@ -189,7 +187,7 @@ export function AvatarVideo({ isSpeaking }: AvatarVideoProps) {
         onLoadedData={() => setIdleReady(true)}
         onCanPlay={() => setIdleReady(true)}
         onError={() => setIdleFailed(true)}
-        className={`absolute -inset-[4%] w-[108%] h-[108%] max-w-none object-cover object-[50%_24%] transition-opacity duration-[250ms] ease-in-out pointer-events-none will-change-[opacity] [image-rendering:auto] [transform:translateZ(0)] [backface-visibility:hidden] ${
+        className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-[250ms] ease-in-out pointer-events-none will-change-[opacity] [image-rendering:auto] [transform:translateZ(0)] [backface-visibility:hidden] ${
           showIdle ? 'opacity-100' : 'opacity-0'
         }`}
       />
@@ -207,7 +205,7 @@ export function AvatarVideo({ isSpeaking }: AvatarVideoProps) {
         onLoadedData={() => setTalkingReady(true)}
         onCanPlay={() => setTalkingReady(true)}
         onError={() => setTalkingFailed(true)}
-        className={`absolute -inset-[4%] w-[108%] h-[108%] max-w-none object-cover object-[50%_24%] transition-opacity duration-[250ms] ease-in-out pointer-events-none will-change-[opacity] [image-rendering:auto] [transform:translateZ(0)] [backface-visibility:hidden] ${
+        className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-[250ms] ease-in-out pointer-events-none will-change-[opacity] [image-rendering:auto] [transform:translateZ(0)] [backface-visibility:hidden] ${
           showTalking ? 'opacity-100' : 'opacity-0'
         }`}
       />

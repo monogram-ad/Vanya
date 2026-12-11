@@ -184,69 +184,16 @@ export function AvatarStage({
         </div>
       </div>
 
-      {/* Animated AI Profile Stage */}
-      <div className="py-2 sm:py-3 flex flex-col items-center text-center">
-        <div className="relative w-[min(85vw,100%)] sm:w-[clamp(300px,42vw,520px)] max-w-full aspect-square p-2 sm:p-2.5 flex items-center justify-center">
-          {/* Subtle Tight Dashed Orbital Ring */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 220 220"
-            className="absolute inset-0 w-full h-full pointer-events-none"
-          >
-            <g className="origin-center animate-ai-orbit">
-              <circle
-                cx="110"
-                cy="110"
-                r="108"
-                fill="none"
-                stroke={isListening ? '#fb7185' : '#2dd4bf'}
-                strokeWidth="1.2"
-                strokeDasharray="14 10 4 10"
-                strokeOpacity={isActiveAudio ? '0.65' : '0.32'}
-              />
-            </g>
-            <g className="origin-center animate-ai-orbit-reverse">
-              <circle
-                cx="110"
-                cy="110"
-                r="104.5"
-                fill="none"
-                stroke={isListening ? '#fda4af' : '#99f6e4'}
-                strokeWidth="0.9"
-                strokeDasharray="24 16"
-                strokeOpacity={isActiveAudio ? '0.55' : '0.28'}
-              />
-            </g>
-          </svg>
-
-          {/* Subtle Reactive Speaking Pulse Ring */}
-          {isActiveAudio && (
-            <span
-              aria-hidden="true"
-              className={`absolute inset-1.5 rounded-full animate-voice-ring border ${
-                isListening ? 'border-rose-400/50' : 'border-teal-400/45'
-              }`}
-            />
-          )}
-
-          {/* Full Circular Avatar Video Frame */}
-          <div
-            className={`relative w-full h-full rounded-full p-[2.5px] transition-colors duration-200 ${
-              isListening
-                ? 'bg-gradient-to-tr from-rose-400/80 via-rose-200/70 to-amber-200/70'
-                : isSpeaking
-                ? 'bg-gradient-to-tr from-teal-400/85 via-emerald-200/70 to-sky-200/75'
-                : 'bg-gradient-to-tr from-teal-200/70 via-slate-100 to-sky-200/70'
-            }`}
-          >
-            <AvatarVideo isSpeaking={isSpeaking} />
-          </div>
+      {/* Full 9:16 Portrait Avatar Stage */}
+      <div className="py-2 flex flex-col items-center text-center">
+        <div className="w-full flex items-center justify-center">
+          <AvatarVideo isSpeaking={isSpeaking} />
         </div>
 
         {/* Live Reactive Voice Equalizer Ribbon */}
         <div
           aria-hidden="true"
-          className="mt-2 h-7 flex items-center justify-center gap-1.5"
+          className="mt-2 h-5 flex items-center justify-center gap-1.5"
         >
           {barHeights.map((base, idx) => {
             const scaleY = isActiveAudio
@@ -263,7 +210,7 @@ export function AvatarStage({
                     : 'bg-teal-300/70'
                 }`}
                 style={{
-                  height: '24px',
+                  height: '18px',
                   transform: `scaleY(${scaleY})`,
                 }}
               />
@@ -272,8 +219,8 @@ export function AvatarStage({
         </div>
 
         {/* Single-Line Auto-Scrolling Caption Text Field */}
-        <div className="mt-4 w-full text-left">
-          <div className="flex items-center justify-between text-[11px] text-slate-500 mb-1.5 px-0.5">
+        <div className="mt-2.5 w-full text-left">
+          <div className="flex items-center justify-between text-[11px] text-slate-500 mb-1 px-0.5">
             <span className="font-medium text-slate-700">{localizedUi.captionLabel}</span>
             <span>{langConfig.captionNote}</span>
           </div>
@@ -288,7 +235,7 @@ export function AvatarStage({
               readOnly
               aria-label={localizedUi.captionLabel}
               value={captionValue}
-              className={`w-full h-11 px-4 text-sm font-medium rounded-xl border transition-colors focus:outline-none whitespace-nowrap overflow-x-auto no-scrollbar ${
+              className={`w-full h-10 px-3.5 text-sm font-medium rounded-xl border transition-colors focus:outline-none whitespace-nowrap overflow-x-auto no-scrollbar ${
                 isListening
                   ? 'bg-rose-50/70 border-rose-200 text-rose-900'
                   : 'bg-slate-50 border-slate-200 text-slate-800 focus:border-teal-500'
@@ -298,11 +245,11 @@ export function AvatarStage({
         </div>
 
         {/* Primary Voice Controls */}
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2.5">
           <button
             type="button"
             onClick={onToggleListening}
-            className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+            className={`inline-flex items-center gap-2 px-5 py-2 text-sm font-medium rounded-xl transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 ${
               isListening
                 ? 'bg-rose-600 text-white hover:bg-rose-700 focus-visible:outline-rose-600'
                 : 'bg-teal-600 text-white hover:bg-teal-700 focus-visible:outline-teal-600'
@@ -325,7 +272,7 @@ export function AvatarStage({
             type="button"
             onClick={onReplayLast}
             disabled={voiceMuted}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200/80 disabled:opacity-50 rounded-xl transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200/80 disabled:opacity-50 rounded-xl transition-colors whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-4 h-4" />
             Replay Voice
@@ -333,20 +280,20 @@ export function AvatarStage({
         </div>
 
         {activeVoiceName && (
-          <p className="mt-2.5 text-[11px] text-slate-400 truncate max-w-full">
+          <p className="mt-2 text-[11px] text-slate-400 truncate max-w-full">
             Voice: {activeVoiceName}
           </p>
         )}
 
         {micError && (
-          <p className="mt-3 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 max-w-md">
+          <p className="mt-2.5 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 max-w-md">
             {micError}
           </p>
         )}
       </div>
 
       {/* Non-Diagnostic Guardrail Footer */}
-      <div className="pt-4 border-t border-slate-100 flex items-start gap-2.5 text-xs text-slate-500">
+      <div className="pt-3 border-t border-slate-100 flex items-start gap-2.5 text-xs text-slate-500">
         <ShieldAlert className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           Supportive mental wellbeing companion &amp; hospital bed coordination only. Avni does not diagnose conditions, prescribe treatments, or replace licensed doctors or therapists.
