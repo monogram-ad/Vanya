@@ -44,6 +44,6 @@ This is a prototype. Don't rely on the bed and ambulance data for a real emergen
 | Name | Role | GitHub | LinkedIn |
 |---|---|---|---|
 | `Aditya` | `Backend` | [@username](https://github.com/monogram-ad) | [profile](https://linkedin.com/in/monogram-ad) |
-| `<name>` | `Frontend` | [@username](https://github.com/username) | [profile](https://linkedin.com/in/username) |
+| `Asmi` | `Frontend` | [@username](https://github.com/asmichopra07-hue) | [profile](https://linkedin.com/in/asmi-chopra-658273380) |
 
-`<team name>`, `<college>`, `<event>`
+`HEHEHE`, `VIPS-TC`, `Hackathon`
