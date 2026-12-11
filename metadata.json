@@ -1,0 +1,10 @@
+{
+  "name": "Drishti",
+  "description": "Friendly real-time conversational avatar screen for emergency healthcare intake, dispatch computation, and resource coordination.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
