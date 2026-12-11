@@ -2,7 +2,7 @@
 
 An emergency healthcare coordination and mental wellbeing web app. Users talk to Avni, a voice avatar, who handles everyday wellbeing chats and, when something serious comes up, helps find a hospital bed and an ambulance nearby.
 
-Live: https://aaaasmi.ai.studio
+Live: https://vanya-ai.ai.studio
 
 Built for the problem statement: *AI for Healthcare - early symptom triage, mental-wellbeing support and access to care in underserved areas.*
 
