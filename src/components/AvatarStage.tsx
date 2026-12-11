@@ -135,9 +135,9 @@ export function AvatarStage({
   }, [captionValue, isSpeaking, isListening, speechProgress, captionHover]);
 
   return (
-    <div className="flex flex-col justify-between bg-white border border-slate-200/90 rounded-2xl p-6 h-full">
+    <div className="flex flex-col justify-between bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 h-full">
       {/* Header + Local Language Selector */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">Avni · Care Companion</h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -185,24 +185,9 @@ export function AvatarStage({
       </div>
 
       {/* Animated AI Profile Stage */}
-      <div className="py-5 sm:py-6 flex flex-col items-center text-center">
-        <div className="relative w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center animate-ai-float">
-          {/* Soft Pastel AI Halo Glow */}
-          <div
-            aria-hidden="true"
-            className={`absolute inset-3 rounded-full transition-transform duration-150 ${
-              isListening
-                ? 'bg-rose-100/70'
-                : isSpeaking
-                ? 'bg-teal-100/75'
-                : 'bg-sky-50/80'
-            }`}
-            style={{
-              transform: isActiveAudio ? `scale(${1 + audioLevel * 0.09})` : 'scale(1)',
-            }}
-          />
-
-          {/* Animated SVG AI Orbital Rings */}
+      <div className="py-2 sm:py-3 flex flex-col items-center text-center">
+        <div className="relative w-[min(85vw,100%)] sm:w-[clamp(300px,42vw,520px)] max-w-full aspect-square p-2 sm:p-2.5 flex items-center justify-center">
+          {/* Subtle Tight Dashed Orbital Ring */}
           <svg
             aria-hidden="true"
             viewBox="0 0 220 220"
@@ -212,53 +197,47 @@ export function AvatarStage({
               <circle
                 cx="110"
                 cy="110"
-                r="102"
+                r="108"
                 fill="none"
                 stroke={isListening ? '#fb7185' : '#2dd4bf'}
-                strokeWidth="1.5"
-                strokeDasharray="16 10 4 10"
-                strokeOpacity={isActiveAudio ? '0.85' : '0.45'}
+                strokeWidth="1.2"
+                strokeDasharray="14 10 4 10"
+                strokeOpacity={isActiveAudio ? '0.65' : '0.32'}
               />
             </g>
             <g className="origin-center animate-ai-orbit-reverse">
               <circle
                 cx="110"
                 cy="110"
-                r="94"
+                r="104.5"
                 fill="none"
                 stroke={isListening ? '#fda4af' : '#99f6e4'}
-                strokeWidth="1.25"
-                strokeDasharray="28 18"
-                strokeOpacity={isActiveAudio ? '0.9' : '0.5'}
+                strokeWidth="0.9"
+                strokeDasharray="24 16"
+                strokeOpacity={isActiveAudio ? '0.55' : '0.28'}
               />
             </g>
           </svg>
 
-          {/* Reactive Speaking Pulse Ring */}
+          {/* Subtle Reactive Speaking Pulse Ring */}
           {isActiveAudio && (
             <span
               aria-hidden="true"
-              className={`absolute inset-4 rounded-full animate-voice-ring border-2 ${
-                isListening ? 'border-rose-400/70' : 'border-teal-500/60'
+              className={`absolute inset-1.5 rounded-full animate-voice-ring border ${
+                isListening ? 'border-rose-400/50' : 'border-teal-400/45'
               }`}
-              style={{
-                transform: `scale(${1 + audioLevel * 0.08})`,
-              }}
             />
           )}
 
-          {/* Avatar Video Portrait Frame */}
+          {/* Full Circular Avatar Video Frame */}
           <div
-            className={`relative rounded-full p-[3px] transition-all duration-200 ${
+            className={`relative w-full h-full rounded-full p-[2.5px] transition-colors duration-200 ${
               isListening
-                ? 'bg-gradient-to-tr from-rose-400 via-rose-300 to-amber-200'
+                ? 'bg-gradient-to-tr from-rose-400/80 via-rose-200/70 to-amber-200/70'
                 : isSpeaking
-                ? 'bg-gradient-to-tr from-teal-500 via-emerald-300 to-sky-300'
-                : 'bg-gradient-to-tr from-teal-200 via-white to-sky-200'
+                ? 'bg-gradient-to-tr from-teal-400/85 via-emerald-200/70 to-sky-200/75'
+                : 'bg-gradient-to-tr from-teal-200/70 via-slate-100 to-sky-200/70'
             }`}
-            style={{
-              transform: isSpeaking ? `scale(${1 + audioLevel * 0.022})` : 'scale(1)',
-            }}
           >
             <AvatarVideo isSpeaking={isSpeaking} />
           </div>

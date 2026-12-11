@@ -4,9 +4,9 @@ export interface AvatarVideoProps {
   isSpeaking: boolean;
 }
 
-const IDLE_VIDEO_SRC = '/assets/aistudio/idle_5437599b.mp4';
-const TALKING_VIDEO_SRC = '/assets/aistudio/talking_f062873f.mp4';
-const POSTER_SRC = '/assets/aistudio/idle_poster.jpg';
+const IDLE_VIDEO_SRC = '/assets/aistudio/idle_27eefa31.mp4';
+const TALKING_VIDEO_SRC = '/assets/aistudio/talking_3c730ca3.mp4';
+const POSTER_SRC = '/assets/aistudio/idle_poster_v2.jpg';
 
 const CROSSFADE_STOP_DELAY_MS = 300;
 
@@ -159,24 +159,24 @@ export function AvatarVideo({ isSpeaking }: AvatarVideoProps) {
   }, [isSpeaking, idleFailed, talkingFailed, clearStopTalkingTimer, safePlay]);
 
   const showTalking = isSpeaking && !talkingFailed && talkingReady;
-  const showIdle = !showTalking && !idleFailed && idleReady;
+  const showIdle = !idleFailed && idleReady;
 
   return (
     <div
-      className={`relative w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden bg-slate-50 transition-shadow duration-300 ${
+      className={`relative isolate w-full h-full rounded-full overflow-hidden bg-slate-100 transition-shadow duration-300 [transform:translateZ(0)] ${
         isSpeaking
-          ? 'shadow-[0_0_28px_rgba(45,212,191,0.42)]'
-          : 'shadow-[0_0_22px_rgba(56,189,248,0.24)]'
+          ? 'shadow-[0_0_20px_rgba(20,184,166,0.28)]'
+          : 'shadow-[0_0_14px_rgba(14,165,233,0.16)]'
       }`}
     >
-      {/* Static poster frame (first frame of idle.mp4) shown while loading and on video fallback */}
+      {/* Static poster frame (first frame of idle_27eefa31.mp4) shown while loading and on video fallback */}
       <img
         src={POSTER_SRC}
         alt="Avni, Vanya Care Companion Avatar"
-        className="absolute inset-0 w-full h-full object-cover object-top rounded-full select-none pointer-events-none"
+        className="absolute -inset-[4%] w-[108%] h-[108%] max-w-none object-cover object-[50%_24%] select-none pointer-events-none [image-rendering:auto] [transform:translateZ(0)] [backface-visibility:hidden]"
       />
 
-      {/* Idle video layer — always mounted, plays continuously underneath */}
+      {/* Idle video layer — always mounted, muted, plays smoothly underneath so crossfade never flashes */}
       <video
         ref={idleVideoRef}
         src={IDLE_VIDEO_SRC}
@@ -189,12 +189,12 @@ export function AvatarVideo({ isSpeaking }: AvatarVideoProps) {
         onLoadedData={() => setIdleReady(true)}
         onCanPlay={() => setIdleReady(true)}
         onError={() => setIdleFailed(true)}
-        className={`absolute inset-0 w-full h-full object-cover object-top rounded-full transition-opacity duration-[250ms] ease-in-out pointer-events-none ${
+        className={`absolute -inset-[4%] w-[108%] h-[108%] max-w-none object-cover object-[50%_24%] transition-opacity duration-[250ms] ease-in-out pointer-events-none will-change-[opacity] [image-rendering:auto] [transform:translateZ(0)] [backface-visibility:hidden] ${
           showIdle ? 'opacity-100' : 'opacity-0'
         }`}
       />
 
-      {/* Talking video layer — always mounted, crossfaded in on speech */}
+      {/* Talking video layer — always mounted, muted, smoothly crossfaded over idle on speech */}
       <video
         ref={talkingVideoRef}
         src={TALKING_VIDEO_SRC}
@@ -207,7 +207,7 @@ export function AvatarVideo({ isSpeaking }: AvatarVideoProps) {
         onLoadedData={() => setTalkingReady(true)}
         onCanPlay={() => setTalkingReady(true)}
         onError={() => setTalkingFailed(true)}
-        className={`absolute inset-0 w-full h-full object-cover object-top rounded-full transition-opacity duration-[250ms] ease-in-out pointer-events-none ${
+        className={`absolute -inset-[4%] w-[108%] h-[108%] max-w-none object-cover object-[50%_24%] transition-opacity duration-[250ms] ease-in-out pointer-events-none will-change-[opacity] [image-rendering:auto] [transform:translateZ(0)] [backface-visibility:hidden] ${
           showTalking ? 'opacity-100' : 'opacity-0'
         }`}
       />

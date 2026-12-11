@@ -74,7 +74,7 @@ export function ConversationThread({
       </div>
 
       {/* Spacious Primary Transcript Scroll Region */}
-      <div className="flex-1 min-h-[340px] max-h-[460px] overflow-y-auto pr-1.5 space-y-3.5 py-1">
+      <div className="flex-1 min-h-[380px] max-h-[620px] overflow-y-auto pr-1.5 space-y-3.5 py-1">
         {messages.map((msg) => {
           const isAvatar = msg.sender === 'avatar';
           return (
